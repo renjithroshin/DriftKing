@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drift King — Web Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <div id="info">Speed: 0 km/h &nbsp;|&nbsp; Drift: 0.00</div>
+    <div id="controls">W/S accelerate/brake &nbsp; A/D steer &nbsp; Shift drift</div>
+  </div>
+  <canvas id="c" tabindex="0"></canvas>
+  <!-- Three.js from CDN -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <!-- Optional: GLTFLoader can be used to load an Audi R8 GLTF file later -->
+  <script src="https://unpkg.com/three@0.152.2/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

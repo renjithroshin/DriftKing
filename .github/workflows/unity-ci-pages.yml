@@ -1,0 +1,57 @@
+name: Unity CI - Build & Publish WebGL
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: {}
+
+jobs:
+  build-and-publish:
+    name: Build WebGL and publish to Pages
+    runs-on: ubuntu-latest
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_VERSION: ${{ secrets.UNITY_VERSION }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Unity (game-ci)
+        uses: game-ci/unity-actions/setup@v4
+        with:
+          unityVersion: ${{ secrets.UNITY_VERSION }}
+          components: WebGL
+
+      - name: Activate Unity license
+        uses: game-ci/unity-actions/activate@v4
+        with:
+          unityLicense: ${{ secrets.UNITY_LICENSE }}
+
+      - name: Make build script executable
+        run: chmod +x build_unity.sh
+
+      - name: Run automated build (WebGL)
+        run: |
+          if [ -z "${{ env.UNITY_EXECUTABLE }}" ]; then
+            echo "UNITY_EXECUTABLE not set; attempting default location"
+            UNITY_EXEC="$HOME/Unity/Editor/Unity"
+          else
+            UNITY_EXEC="${{ env.UNITY_EXECUTABLE }}"
+          fi
+          UNITY_PATH="$UNITY_EXEC" ./build_unity.sh BuildWebGL github_build.log
+
+      - name: Upload WebGL build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DriftKing-WebGL
+          path: Builds/WebGL
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: Builds/WebGL
+
+      - name: Return/Deactivate license
+        if: always()
+        uses: game-ci/unity-actions/return-license@v4

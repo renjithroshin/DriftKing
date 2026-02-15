@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+Thumbs.db
+
+# Visual Studio / JetBrains / IDE
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.csproj
+*.unityproj
+*.sln
+*.pidb
+*.booproj
+*.svd
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+Builds/
+UserSettings/
+MemoryCaptures/
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# Coverage and misc
+coverage/
+*.log
+*.swp
+*~
+
+# Ignore local environment files
+.env
